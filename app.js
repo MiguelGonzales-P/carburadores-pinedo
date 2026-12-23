@@ -17,10 +17,6 @@ document.addEventListener("click",e=>{
 
 $("#yr").textContent=new Date().getFullYear();
 
-// Toast
-let tt;
-function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)}
-
 // Vitrina
 const grid=$("#grid"),LONG=450,MOVE=10;
 C.vitrina.forEach(p=>{
@@ -70,22 +66,15 @@ function toggleMenu(o){menu.hidden=!o;fab.setAttribute("aria-expanded",o)}
 fab.onclick=()=>toggleMenu(menu.hidden);$("#fabClose").onclick=()=>toggleMenu(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();toggleMenu(false)}});
 
-// Catálogo PDF: si no existe, aviso en toast (sin mover el layout)
-document.querySelectorAll("#pdfBtn,[data-pdf]").forEach(b=>b.addEventListener("click",async e=>{
-  e.preventDefault();
-  let ok=false;
-  try{const r=await fetch(C.catalogoPdf,{method:"HEAD"});ok=r.ok}catch(_){}
-  if(ok)window.open(C.catalogoPdf,"_blank","noopener");
-  else toast("El catálogo PDF estará disponible muy pronto. Consúltanos por WhatsApp.");
-}));
-
 // Redes
 const fbUrl=C.facebook||"https://www.facebook.com/search/top?q="+encodeURIComponent("Carburadores Pinedo");
 $("#fbLink").href=fbUrl;
 $("#igLink").href=C.instagram||"https://www.instagram.com/explore/search/keyword/?q=carburadores%20pinedo";
 $("#ttLink").href=C.tiktok||"https://www.tiktok.com/search?q="+encodeURIComponent("Carburadores Pinedo");
-if(C.facebook){
+if(C.facebook&&C.facebookEmbed){
   const e=$("#fbEmbed");e.hidden=false;
   e.innerHTML=`<iframe title="Facebook Carburadores Pinedo" loading="lazy" width="340" height="400" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(C.facebook)}&tabs=timeline&width=340&height=400&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" allow="encrypted-media"></iframe>`;
 }
 })();
+
+

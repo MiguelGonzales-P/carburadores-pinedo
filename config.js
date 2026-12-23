@@ -1,58 +1,65 @@
-// Configuración editable de Carburadores Pinedo
+ï»¿// ConfiguraciÃ³n editable de Carburadores Pinedo
 window.CONFIG = {
   nombre: "Carburadores Pinedo",
   whatsapp: "51935781665",
   telefonoVisible: "935 781 665",
   correo: "miguel_agl@hotmail.com",
-  direccion: "Jirón Alexander Von Humboldt 293, La Victoria, 15033, Lima, Perú",
+  direccion: "JirÃ³n Alexander Von Humboldt 293, La Victoria, 15033, Lima, PerÃº",
   maps: "https://www.google.com/maps/search/?api=1&query=Jir%C3%B3n+Alexander+Von+Humboldt+293,+La+Victoria,+15033,+Lima,+Per%C3%BA",
   pagos: ["Yape", "Plin", "Transferencia", "Efectivo"],
+  stockTexto: "mÃ¡s de 300 productos en stock",
 
   // ===== COMPLETAR =====
-  facebook: "https://www.facebook.com/profile.php?id=100056363423138",    // URL exacta, ej. "https://www.facebook.com/tu.pagina" (vacío = búsqueda por nombre)
+  facebook: "https://www.facebook.com/profile.php?id=100056363423138",
+  facebookEmbed: false, // true solo si es una PÃ¡gina de Facebook (no un perfil personal)
   instagram: "",   // ej. "https://www.instagram.com/usuario"
   tiktok: "",      // ej. "https://www.tiktok.com/@usuario"
-  catalogoPdf: "assets/catalogo.pdf",  // sube el archivo con ese nombre
+  catalogoPdf: "assets/catalogo.pdf",  // se genera con: python tools/build_assets.py
 
   hero: "assets/productos/carb-24.jpg",
 
-  // ===== VITRINA: 6 piezas destacadas (edita título, specs y mensaje) =====
+  // ===== VITRINA WEB: 6 piezas destacadas =====
   vitrina: [
-    { id: "japones-doble", title: "Carburador japonés doble cuerpo", image: "assets/productos/carb-08.jpg",
-      specs: ["Doble cuerpo", "Aplicación: Automóviles", "Revisión de taller"],
-      waMessage: "Hola, quiero cotizar el carburador japonés doble cuerpo." },
-    { id: "japones-superior", title: "Carburador japonés restaurado", image: "assets/productos/carb-09.jpg",
-      specs: ["Origen japonés", "Aplicación: Automóviles", "Limpieza y calibración"],
-      waMessage: "Hola, quiero cotizar el carburador japonés restaurado." },
+    { id: "japones-doble", title: "Carburador japonÃ©s doble cuerpo", image: "assets/productos/carb-08.jpg",
+      specs: ["Doble cuerpo", "AplicaciÃ³n: AutomÃ³viles", "RevisiÃ³n de taller"],
+      waMessage: "Hola, quiero cotizar el carburador japonÃ©s doble cuerpo." },
+    { id: "japones-superior", title: "Carburador japonÃ©s restaurado", image: "assets/productos/carb-09.jpg",
+      specs: ["Origen japonÃ©s", "AplicaciÃ³n: AutomÃ³viles", "Limpieza y calibraciÃ³n"],
+      waMessage: "Hola, quiero cotizar el carburador japonÃ©s restaurado." },
     { id: "set-4-horizontales", title: "Set de 4 carburadores horizontales", image: "assets/productos/carb-12.jpg",
-      specs: ["4 carburadores con trompetas", "Aplicación: Automóviles", "Revisión de taller"],
+      specs: ["4 carburadores con trompetas", "AplicaciÃ³n: AutomÃ³viles", "RevisiÃ³n de taller"],
       waMessage: "Hola, quiero cotizar el set de 4 carburadores horizontales." },
     { id: "par-dobles", title: "Par de carburadores dobles", image: "assets/productos/carb-03.jpg",
-      specs: ["Par de doble cuerpo", "Aplicación: Automóviles", "Revisión de taller"],
+      specs: ["Par de doble cuerpo", "AplicaciÃ³n: AutomÃ³viles", "RevisiÃ³n de taller"],
       waMessage: "Hola, quiero cotizar el par de carburadores dobles." },
     { id: "edelbrock", title: "Carburador Edelbrock", image: "assets/productos/carb-21.jpg",
-      specs: ["Cuádruple", "Aplicación: Automóviles", "Revisión de taller"],
+      specs: ["CuÃ¡druple", "AplicaciÃ³n: AutomÃ³viles", "RevisiÃ³n de taller"],
       waMessage: "Hola, quiero cotizar el carburador Edelbrock." },
     { id: "kit-diafragmas", title: "Kit de diafragmas y repuestos", image: "assets/productos/carb-26.jpg",
       specs: ["Diafragmas y membranas", "Repuestos japoneses", "Consulta compatibilidad"],
       waMessage: "Hola, quiero consultar el kit de diafragmas y repuestos." }
-  ]
+  ],
 
-  // ===== LISTADO SECUNDARIO (solo para armar assets/catalogo.pdf; no se muestra en la web) =====
-  // carb-01 Carburador cuádruple restaurado
-  // carb-04 Carburadores dobles, vista lateral
-  // carb-05 Carburadores dobles en banco
-  // carb-06 Carburador japonés con ahogador
-  // carb-07 Múltiple con 4 carburadores
-  // carb-11 Trompetas de admisión x4
-  // carb-13 Múltiple de admisión
-  // carb-14 Set de 4 carburadores, vista lateral
-  // carb-17 Carburador de doble garganta
-  // carb-18 Carburadores dobles con trompetas
-  // carb-19 Carburadores con múltiple de escape
-  // carb-20 Cuerpo de carburador cuádruple
-  // carb-22 Carburador en reparación
-  // carb-23 Motor con carburador y filtro cromado
-  // carb-25 Jets y repuestos de latón
-  // (duplicados: carb-10=06, carb-15=11, carb-16=12; carb-02 imagen de catálogo con barras negras)
+  // ===== RESTO DE FOTOS: solo para armar assets/catalogo.pdf (no se muestran en la web) =====
+  catalogo: [
+    ["assets/productos/carb-01.jpg", "Carburador cuÃ¡druple restaurado"],
+    ["assets/productos/carb-04.jpg", "Carburadores dobles, vista lateral"],
+    ["assets/productos/carb-05.jpg", "Carburadores dobles en banco"],
+    ["assets/productos/carb-06.jpg", "Carburador japonÃ©s con ahogador"],
+    ["assets/productos/carb-07.jpg", "MÃºltiple con 4 carburadores"],
+    ["assets/productos/carb-11.jpg", "Trompetas de admisiÃ³n x4"],
+    ["assets/productos/carb-13.jpg", "MÃºltiple de admisiÃ³n"],
+    ["assets/productos/carb-14.jpg", "Set de 4 carburadores, vista lateral"],
+    ["assets/productos/carb-17.jpg", "Carburador de doble garganta"],
+    ["assets/productos/carb-18.jpg", "Carburadores dobles con trompetas"],
+    ["assets/productos/carb-19.jpg", "Carburadores con mÃºltiple de escape"],
+    ["assets/productos/carb-20.jpg", "Cuerpo de carburador cuÃ¡druple"],
+    ["assets/productos/carb-22.jpg", "Carburador en reparaciÃ³n"],
+    ["assets/productos/carb-23.jpg", "Motor con carburador y filtro cromado"],
+    ["assets/productos/carb-24.jpg", "Carburador cromado montado en motor"],
+    ["assets/productos/carb-25.jpg", "Jets y repuestos de latÃ³n"]
+    // Excluidas: carb-10=06, carb-15=11, carb-16=12 (duplicados); carb-02 (imagen genÃ©rica con barras negras)
+  ]
 };
+
+

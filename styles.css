@@ -1,7 +1,7 @@
 ﻿*{box-sizing:border-box;margin:0}
 :root{--bg:#0B0E12;--card:#131820;--bd:#262F3B;--ac:#E04F1D;--wa:#16A34A;--tx:#E7ECF2;--mu:#98A3B1}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent}
 a{color:#F08A5D}
 img{display:block;max-width:100%}
 .top{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:rgba(11,14,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
@@ -74,3 +74,31 @@ footer{text-align:center;color:var(--mu);font-size:.8rem;padding:28px 16px 100px
 
 .hero-body{padding-bottom:96px}
 .pcard:hover .ptitle,.pcard.open .ptitle,.pcard:focus-visible .ptitle{opacity:0}
+
+/* Tipografía: encabezados industriales (Barlow Condensed) + cuerpo Inter, con fallbacks de sistema */
+h1,h2,h3,.brand span,.btn,.eyebrow{font-family:"Barlow Condensed","Arial Narrow","Roboto Condensed",system-ui,sans-serif}
+h1,h2{text-transform:uppercase;letter-spacing:.015em}
+h1{font-size:clamp(2rem,8vw,3.6rem);line-height:1.02}
+h2{font-size:clamp(1.6rem,5vw,2.1rem);margin-bottom:6px}
+h3{font-size:1.2rem;letter-spacing:.02em}
+.btn{font-size:1.1rem;letter-spacing:.03em;text-transform:uppercase}
+.code{font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.06em;font-weight:600;color:#F08A5D}
+.hero-body{padding-bottom:104px}
+.wrap{min-width:0}
+.cards>*,.grid>*{min-width:0}
+.steps{list-style:none;padding:0;display:grid;gap:12px;margin-top:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px}
+.steps b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font:700 1.3rem "Barlow Condensed",system-ui,sans-serif}
+.steps p,.card p,.note,details p{color:#C4CCD6}
+.chips.big li{font-size:1.1rem;padding:10px 22px;font-family:"Barlow Condensed",system-ui,sans-serif;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.chips.big{margin:14px 0}
+.note{margin-top:10px;font-size:.92rem}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:0 16px;margin-top:10px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--ac)}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 14px}
+.close-box{background:linear-gradient(135deg,#1A1F27,#131820);border:1px solid var(--ac);border-radius:16px;padding:24px 18px;text-align:center;display:grid;gap:12px;justify-items:center}
+.cards.three,.cards.two{margin-top:14px}
+@media(min-width:700px){.steps{grid-template-columns:repeat(3,1fr)}.cards.two{grid-template-columns:repeat(2,1fr)}}
