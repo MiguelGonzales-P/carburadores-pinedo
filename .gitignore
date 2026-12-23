@@ -1,0 +1,4 @@
+﻿# Archivos temporales o pesados opcionales
+*.tmp
+.DS_Store
+Thumbs.db
