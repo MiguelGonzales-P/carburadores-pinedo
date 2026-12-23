@@ -65,6 +65,25 @@ function toggleMenu(o){menu.hidden=!o;fab.setAttribute("aria-expanded",o)}
 fab.onclick=()=>toggleMenu(menu.hidden);$("#fabClose").onclick=()=>toggleMenu(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();toggleMenu(false)}});
 
+// ---- Barra de apartados: resalta el apartado actual (sin mover la barra) ----
+const head=document.querySelector(".top"),links=[...document.querySelectorAll(".snav a")];
+const secs=links.map(a=>document.getElementById(a.getAttribute("href").slice(1)));
+let ticking=false;
+function setHH(){document.documentElement.style.setProperty("--hh",head.offsetHeight+"px")}
+function mark(){
+  ticking=false;
+  const line=head.offsetHeight+24;let cur=-1;
+  secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=line)cur=i});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;
+  links.forEach((a,i)=>{if(i===cur)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current")});
+}
+function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(mark)}}
+window.addEventListener("scroll",onScroll,{passive:true});
+window.addEventListener("resize",()=>{setHH();onScroll()});
+if(window.ResizeObserver)new ResizeObserver(()=>{setHH();onScroll()}).observe(head);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{setHH();onScroll()});
+setHH();mark();
+
 // ---- Redes ----
 $("#fbLink").href=C.facebook||"https://www.facebook.com/search/top?q="+encodeURIComponent("Carburadores Pinedo");
 $("#igLink").href=C.instagram||"https://www.instagram.com/explore/search/keyword/?q=carburadores%20pinedo";
@@ -74,4 +93,5 @@ if(C.facebook&&C.facebookEmbed){
   e.innerHTML=`<iframe title="Facebook Carburadores Pinedo" loading="lazy" width="340" height="400" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(C.facebook)}&tabs=timeline&width=340&height=400&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" allow="encrypted-media"></iframe>`;
 }
 })();
+
 
