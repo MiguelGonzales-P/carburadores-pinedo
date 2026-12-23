@@ -37,7 +37,10 @@
 </svg>
     <span>Carburadores <b>Pinedo</b></span>
   </a>
-  <a class="btn btn-accent btn-sm" href="#" data-wa="Hola, quiero cotizar un carburador o repuesto.">Cotizar</a>
+  <a class="btn btn-accent btn-sm cot" href="#" data-wa="Hola, quiero cotizar un carburador o repuesto.">Cotizar</a>
+  <nav class="snav" aria-label="Apartados">
+    <a href="#vitrina">Vitrina</a><a href="#cotizar">Cómo cotizar</a><a href="#garantia">Garantía</a><a href="#ubicacion">Ubicación</a><a href="#faq">FAQ</a>
+  </nav>
 </header>
 
 <main>
@@ -76,7 +79,6 @@
   <div class="wrap">
     <h2>Vitrina</h2>
     <p class="sub">Muestra destacada de piezas. Amplio stock en vitrina y taller; disponibilidad sujeta a verificación por WhatsApp.</p>
-    <div class="tabs" id="tabs" role="tablist" aria-label="Filtrar piezas"></div>
     <div class="grid" id="grid"></div>
     <p class="hint"><span class="h-desk">Pasa el mouse para ver especificaciones · clic para ampliar.</span><span class="h-touch">Toca para ver especificaciones · mantén presionado para ver detalle.</span></p>
     <p class="more"><a class="btn btn-pdf" href="assets/catalogo.pdf" target="_blank" rel="noopener">📄 Ver más en el Catálogo PDF</a></p>
@@ -84,7 +86,7 @@
 </section>
 
 <!-- d) Proceso -->
-<section class="sec alt" id="como-cotizar">
+<section class="sec alt" id="cotizar">
   <div class="wrap">
     <h2>Cómo cotizar</h2>
     <ol class="steps">
@@ -108,7 +110,7 @@
 </section>
 
 <!-- f) Ubicación + FAQ -->
-<section class="sec alt" id="contacto">
+<section class="sec alt" id="ubicacion">
   <div class="wrap split">
     <div class="loc">
       <h2>Ubicación y contacto</h2>
@@ -132,23 +134,21 @@
   </div>
 </section>
 
-<!-- g) Cierre comercial -->
-<section class="sec closing" id="cierre">
-  <div class="wrap close-box">
-    <h2>¿No ves tu modelo?</h2>
-    <p>Esto es una muestra destacada. Escríbenos con tu código, modelo o chasis y verificamos disponibilidad.</p>
-    <a class="btn btn-wa btn-lg" href="#" data-wa="Hola, no encuentro mi modelo en la web. Quiero consultar disponibilidad.">💬 WhatsApp 935 781 665</a>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p><b>Carburadores Pinedo</b><br>Jr. Alexander Von Humboldt 293, La Victoria, Lima</p>
+    <p><a href="#" data-wa="Hola, quiero consultar disponibilidad.">WhatsApp 935 781 665</a></p>
     <div class="social">
       <a id="fbLink" target="_blank" rel="noopener noreferrer" class="chip-link">Facebook</a>
       <a id="igLink" target="_blank" rel="noopener noreferrer" class="chip-link">Instagram</a>
       <a id="ttLink" target="_blank" rel="noopener noreferrer" class="chip-link">TikTok</a>
     </div>
     <div class="embed" id="fbEmbed" hidden></div>
+    <p class="copy">© <span id="yr"></span> Carburadores Pinedo</p>
   </div>
-</section>
-</main>
-
-<footer>© <span id="yr"></span> Carburadores Pinedo · Jr. Alexander Von Humboldt 293, La Victoria, Lima</footer>
+</footer>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Vista ampliada">
   <button class="lb-x" id="lbX" aria-label="Cerrar">×</button>
@@ -173,4 +173,5 @@
 <script src="app.js"></script>
 </body>
 </html>
+
 

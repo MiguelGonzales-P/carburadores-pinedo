@@ -17,8 +17,8 @@ document.addEventListener("click",e=>{
 
 $("#yr").textContent=new Date().getFullYear();
 
-// ---- Vitrina con pestañas ----
-const grid=$("#grid"),tabs=$("#tabs"),LONG=450,MOVE=10;
+// ---- Vitrina ----
+const grid=$("#grid"),LONG=450,MOVE=10;
 function makeCard(p){
   const card=document.createElement("div");
   card.className="pcard";card.tabIndex=0;card.setAttribute("role","button");
@@ -46,26 +46,7 @@ function makeCard(p){
   card.addEventListener("keydown",e=>{if(e.key===" "){e.preventDefault();openModal(p)}});
   return card;
 }
-function render(cat){
-  grid.innerHTML="";
-  const list=C.vitrina.filter(p=>cat==="todo"||p.categoria===cat);
-  if(!list.length){
-    const label=(C.categorias.find(c=>c[0]===cat)||[,cat])[1].toLowerCase();
-    const d=document.createElement("div");d.className="empty";
-    d.innerHTML=`<p>Por ahora no mostramos ${label} en la muestra. ${C.disponibilidadTexto}.</p>
-      <a class="btn btn-wa" href="#" data-wa="Hola, quiero consultar disponibilidad de ${label}.">💬 Consultar ${label}</a>`;
-    grid.appendChild(d);return;
-  }
-  list.forEach(p=>grid.appendChild(makeCard(p)));
-}
-C.categorias.forEach(([id,label],i)=>{
-  const b=document.createElement("button");
-  b.type="button";b.className="tab";b.id="tab-"+id;b.textContent=label;
-  b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);
-  b.onclick=()=>{tabs.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t===b));render(id)};
-  tabs.appendChild(b);
-});
-render("todo");
+C.vitrina.forEach(p=>grid.appendChild(makeCard(p)));
 
 // ---- Modal de detalle ----
 const lb=$("#lb");
@@ -93,3 +74,4 @@ if(C.facebook&&C.facebookEmbed){
   e.innerHTML=`<iframe title="Facebook Carburadores Pinedo" loading="lazy" width="340" height="400" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(C.facebook)}&tabs=timeline&width=340&height=400&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" allow="encrypted-media"></iframe>`;
 }
 })();
+
