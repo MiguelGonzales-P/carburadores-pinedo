@@ -7,7 +7,8 @@ window.CONFIG = {
   direccion: "Jirón Alexander Von Humboldt 293, La Victoria, 15033, Lima, Perú",
   maps: "https://www.google.com/maps/search/?api=1&query=Jir%C3%B3n+Alexander+Von+Humboldt+293,+La+Victoria,+15033,+Lima,+Per%C3%BA",
   pagos: ["Yape", "Plin", "Transferencia", "Efectivo"],
-  stockTexto: "más de 300 productos en stock",
+  stockTexto: "Amplio stock en vitrina y taller",
+  disponibilidadTexto: "Disponibilidad sujeta a verificación por WhatsApp",
 
   // ===== COMPLETAR =====
   facebook: "https://www.facebook.com/profile.php?id=100056363423138",
@@ -18,26 +19,30 @@ window.CONFIG = {
 
   hero: "assets/productos/carb-24.jpg",
 
-  // ===== VITRINA WEB: 6 piezas destacadas =====
+  // ===== VITRINA WEB (filtros por `categoria`: seminuevos | nuevos | repuestos). Ajusta según tu stock real =====
+  categorias: [["todo","Todo"],["seminuevos","Seminuevos"],["nuevos","Nuevos"],["repuestos","Repuestos"]],
   vitrina: [
-    { id: "doble-cuerpo", title: "Carburador doble cuerpo", image: "assets/productos/carb-08.jpg",
+    { id: "doble-cuerpo", categoria: "seminuevos", title: "Carburador doble cuerpo", image: "assets/productos/carb-08.jpg",
       specs: ["Doble cuerpo", "Aplicación: Automóviles", "Revisión de taller"],
       waMessage: "Hola, quiero cotizar el carburador doble cuerpo." },
-    { id: "restaurado", title: "Carburador restaurado", image: "assets/productos/carb-09.jpg",
+    { id: "restaurado", categoria: "seminuevos", title: "Carburador restaurado", image: "assets/productos/carb-09.jpg",
       specs: ["Restaurado", "Aplicación: Automóviles", "Limpieza y calibración"],
       waMessage: "Hola, quiero cotizar el carburador restaurado." },
-    { id: "set-4-horizontales", title: "Set de 4 carburadores horizontales", image: "assets/productos/carb-12.jpg",
+    { id: "set-4-horizontales", categoria: "seminuevos", title: "Set de 4 carburadores horizontales", image: "assets/productos/carb-12.jpg",
       specs: ["4 carburadores con trompetas", "Aplicación: Automóviles", "Revisión de taller"],
       waMessage: "Hola, quiero cotizar el set de 4 carburadores horizontales." },
-    { id: "par-dobles", title: "Par de carburadores dobles", image: "assets/productos/carb-03.jpg",
+    { id: "par-dobles", categoria: "seminuevos", title: "Par de carburadores dobles", image: "assets/productos/carb-03.jpg",
       specs: ["Par de doble cuerpo", "Aplicación: Automóviles", "Revisión de taller"],
       waMessage: "Hola, quiero cotizar el par de carburadores dobles." },
-    { id: "edelbrock", title: "Carburador Edelbrock", image: "assets/productos/carb-21.jpg",
+    { id: "edelbrock", categoria: "seminuevos", title: "Carburador Edelbrock", image: "assets/productos/carb-21.jpg",
       specs: ["Cuádruple", "Aplicación: Automóviles", "Revisión de taller"],
       waMessage: "Hola, quiero cotizar el carburador Edelbrock." },
-    { id: "kit-diafragmas", title: "Kit de diafragmas y repuestos", image: "assets/productos/carb-26.jpg",
+    { id: "kit-diafragmas", categoria: "repuestos", title: "Kit de diafragmas y repuestos", image: "assets/productos/carb-26.jpg",
       specs: ["Diafragmas y membranas", "Repuestos de carburador", "Consulta compatibilidad"],
-      waMessage: "Hola, quiero consultar el kit de diafragmas y repuestos." }
+      waMessage: "Hola, quiero consultar el kit de diafragmas y repuestos." },
+    { id: "jets-laton", categoria: "repuestos", title: "Jets y repuestos de latón", image: "assets/productos/carb-25.jpg",
+      specs: ["Jets y boquillas", "Repuestos de carburador", "Consulta compatibilidad"],
+      waMessage: "Hola, quiero consultar los jets y repuestos de latón." }
   ],
 
   // ===== RESTO DE FOTOS: solo para armar assets/catalogo.pdf (no se muestran en la web) =====
@@ -57,10 +62,10 @@ window.CONFIG = {
     ["assets/productos/carb-22.jpg", "Carburador en reparación"],
     ["assets/productos/carb-23.jpg", "Motor con carburador y filtro cromado"],
     ["assets/productos/carb-24.jpg", "Carburador cromado montado en motor"],
-    ["assets/productos/carb-25.jpg", "Jets y repuestos de latón"]
     // Excluidas: carb-10=06, carb-15=11, carb-16=12 (duplicados); carb-02 (imagen genérica con barras negras)
   ]
 };
+
 
 
 
