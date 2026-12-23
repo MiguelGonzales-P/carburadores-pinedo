@@ -55,16 +55,16 @@ def build_pdf(browser, cfg):
     ft = f'<div class="ft"><span>Carburadores Pinedo · WhatsApp {cfg["telefonoVisible"]}</span><span>Muestra del catálogo · {stock}</span></div>'
     pages = [f"""<section class="pg cover"><img src="{uri('assets/logo.jpg')}">
       <h1>Carburadores <b>Pinedo</b></h1>
-      <p>Venta de carburadores seminuevos y nuevos · Servicio de reparación · Repuestos para automóviles japoneses</p>
+      <p>Venta de carburadores nuevos y seminuevos · Repuestos de carburador · Reparación y armado · Para automóviles</p>
       <div class="badge">+300 productos en stock</div>
-      <p>Este catálogo es una muestra. Consulta por tu modelo o código de pieza y confirmamos compatibilidad por WhatsApp.</p></section>"""]
+      <p>Este catálogo es una muestra. Consulta por tu modelo, código o chasis y confirmamos compatibilidad por WhatsApp.</p></section>"""]
     n = (len(uniq) + 3) // 4
     for i in range(n):
         chunk = uniq[i*4:(i+1)*4]
         cards = "".join(f'<div class="it"><img src="{uri(img)}"><div><b>{html.escape(t)}</b><i>REF. FOTO {pathlib.Path(img).stem.upper()}</i></div></div>' for img, t in chunk)
         pages.append(f'<section class="pg"><div class="hd"><img src="{uri("assets/logo.jpg")}"><h2>Muestra del catálogo</h2><span>Página {i+1} de {n}<br>{stock}</span></div><div class="grid">{cards}</div>{ft}</section>')
     pages.append(f"""<section class="pg end"><img src="{uri('assets/logo.jpg')}">
-      <h2>¿No ves tu <b>modelo</b>?</h2><p style="font-size:14pt;color:#C4CCD6">Tenemos {stock}. Escríbenos con tu código o chasis.</p>
+      <h2>¿No ves tu <b>modelo</b>?</h2><p style="font-size:14pt;color:#C4CCD6">Tenemos {stock}. Carburadores nuevos y seminuevos, repuestos, reparación y armado para automóviles. Escríbenos con tu código, modelo o chasis.</p>
       <div class="c">WhatsApp / Tel.: <a href="https://wa.me/{cfg['whatsapp']}">{cfg['telefonoVisible']}</a><br>
       {cfg['correo']}<br>{cfg['direccion']}<br>
       Facebook: <a href="{cfg['facebook']}">{cfg['facebook']}</a><br>Pagos: {', '.join(cfg['pagos'])}</div></section>""")
@@ -84,4 +84,5 @@ if __name__ == "__main__":
         if what in ("all", "logo"): build_logo(b)
         if what in ("all", "pdf"): build_pdf(b, load_config())
         b.close()
+
 

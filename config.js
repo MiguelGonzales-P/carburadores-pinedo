@@ -20,12 +20,12 @@ window.CONFIG = {
 
   // ===== VITRINA WEB: 6 piezas destacadas =====
   vitrina: [
-    { id: "japones-doble", title: "Carburador japonés doble cuerpo", image: "assets/productos/carb-08.jpg",
+    { id: "doble-cuerpo", title: "Carburador doble cuerpo", image: "assets/productos/carb-08.jpg",
       specs: ["Doble cuerpo", "Aplicación: Automóviles", "Revisión de taller"],
-      waMessage: "Hola, quiero cotizar el carburador japonés doble cuerpo." },
-    { id: "japones-superior", title: "Carburador japonés restaurado", image: "assets/productos/carb-09.jpg",
-      specs: ["Origen japonés", "Aplicación: Automóviles", "Limpieza y calibración"],
-      waMessage: "Hola, quiero cotizar el carburador japonés restaurado." },
+      waMessage: "Hola, quiero cotizar el carburador doble cuerpo." },
+    { id: "restaurado", title: "Carburador restaurado", image: "assets/productos/carb-09.jpg",
+      specs: ["Restaurado", "Aplicación: Automóviles", "Limpieza y calibración"],
+      waMessage: "Hola, quiero cotizar el carburador restaurado." },
     { id: "set-4-horizontales", title: "Set de 4 carburadores horizontales", image: "assets/productos/carb-12.jpg",
       specs: ["4 carburadores con trompetas", "Aplicación: Automóviles", "Revisión de taller"],
       waMessage: "Hola, quiero cotizar el set de 4 carburadores horizontales." },
@@ -36,7 +36,7 @@ window.CONFIG = {
       specs: ["Cuádruple", "Aplicación: Automóviles", "Revisión de taller"],
       waMessage: "Hola, quiero cotizar el carburador Edelbrock." },
     { id: "kit-diafragmas", title: "Kit de diafragmas y repuestos", image: "assets/productos/carb-26.jpg",
-      specs: ["Diafragmas y membranas", "Repuestos japoneses", "Consulta compatibilidad"],
+      specs: ["Diafragmas y membranas", "Repuestos de carburador", "Consulta compatibilidad"],
       waMessage: "Hola, quiero consultar el kit de diafragmas y repuestos." }
   ],
 
@@ -45,7 +45,7 @@ window.CONFIG = {
     ["assets/productos/carb-01.jpg", "Carburador cuádruple restaurado"],
     ["assets/productos/carb-04.jpg", "Carburadores dobles, vista lateral"],
     ["assets/productos/carb-05.jpg", "Carburadores dobles en banco"],
-    ["assets/productos/carb-06.jpg", "Carburador japonés con ahogador"],
+    ["assets/productos/carb-06.jpg", "Carburador con ahogador"],
     ["assets/productos/carb-07.jpg", "Múltiple con 4 carburadores"],
     ["assets/productos/carb-11.jpg", "Trompetas de admisión x4"],
     ["assets/productos/carb-13.jpg", "Múltiple de admisión"],
@@ -61,5 +61,6 @@ window.CONFIG = {
     // Excluidas: carb-10=06, carb-15=11, carb-16=12 (duplicados); carb-02 (imagen genérica con barras negras)
   ]
 };
+
 
 
